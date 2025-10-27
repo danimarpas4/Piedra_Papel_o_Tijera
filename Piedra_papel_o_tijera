@@ -1,0 +1,71 @@
+Algoritmo  piedra,papel o tijera
+
+Definir num Como Entero
+	Definir ordenador, humano, nuevojuego Como Texto
+	
+	
+	num = 0
+	ordenador = ""
+	humano = ""
+	nuevojuego = "Si"
+	
+	Mientras nuevoJuego = "Si"
+		//a. Pedir qué escoge: piedra, papel o tijera
+		Escribir "¿Qué escoges? Piedra | Papel | Tijera"
+		Leer humano
+		//b. Ahora escoge, al azar, el ordenador
+		num = azar(3) //0 - Piedra; 1 - Papel - Tijera
+		Si num = 0 Entonces
+			ordenador = "Piedra"
+		SiNo
+			Si num = 1 Entonces
+				ordenador = "Papel"
+			SiNo
+				ordenador = "Tijera"
+			FinSi
+		FinSi
+		//c. En función de lo que hemos elegido y de lo que ha elegido el ordenador, vemos quién ha ganado
+		Segun humano Hacer
+			"Piedra":
+				Si ordenador = "Piedra" Entonces
+					Escribir "Yo piedra también. ¡Empatamos!"
+				SiNo
+					Si ordenador = "Papel" Entonces
+						Escribir "¡Yo papel! ¡Te gané! :-)"
+					SiNo 
+						Escribir "Yo tijera... He perdido :-("
+					FinSi
+				FinSi
+			"Papel":
+				Si ordenador = "Piedra" Entonces
+					Escribir "Yo piedra... He perdido :-("
+				SiNo
+					Si ordenador = "Papel" Entonces
+						Escribir "Yo papel también. ¡Empatamos!"
+					SiNo 
+						Escribir "¡Yo tijera! ¡Te gané! :-)"
+					FinSi
+				FinSi
+			"Tijera":
+				Si ordenador = "Piedra" Entonces
+					Escribir "¡Yo piedra! ¡Te gané! :-)"
+				SiNo
+					Si ordenador = "Papel" Entonces
+						Escribir "Yo papel... He perdido :-("
+					SiNo 
+						Escribir "Yo tijera también. ¡Empatamos!"
+					FinSi
+				FinSi
+			De Otro Modo:
+				Escribir "¡Eh! ¡Eso no vale!"
+		FinSegun
+		//c. Preguntar si quiere jugar otra vez
+		Escribir "¿Quieres jugar otra vez? Si | No"
+		Leer nuevoJuego
+	FinMientras
+	
+	//3. Fin del juego
+	Escribir "¡Hasta la próxima!"
+	
+FinAlgoritmo
+
